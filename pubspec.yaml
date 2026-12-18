@@ -1,0 +1,41 @@
+name: vrlizate_templates
+description: High-level 3D VR object, PBR material, procedural shape, nature,
+  interactive prop, motion track, and turnkey room templates for VRlizate SDK.
+version: 1.0.0
+homepage: https://github.com/Open-Neom/vrlizate_templates
+repository: https://github.com/Open-Neom/vrlizate_templates
+issue_tracker: https://github.com/Open-Neom/vrlizate_templates/issues
+topics:
+  - vr
+  - 3d
+  - templates
+  - procedural
+  - flutter
+
+platforms:
+  android:
+  ios:
+  macos:
+  windows:
+  linux:
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_scene: ^0.24.3
+  sint: ^2.4.0
+  vector_math: ^2.1.4
+  vrlizate_commons: ^1.0.0
+  vrlizate_core: ^1.0.0
+  vrlizate_scene: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
