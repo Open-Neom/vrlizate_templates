@@ -103,7 +103,7 @@ await gold.dress(widthMeters: 2.0, heightMeters: 2.0);
 
 ## Architecture & Ecosystem Integration
 
-* Built on **`flutter_scene`** (Flutter GPU / Impeller) and **`vrlizate_scene`** (`PbrTextureLibrary`, `LatheGeometry`, `VrSculptedGeometry`, `VrSky`, `VrLook`).
+* Built on **`flutter_scene ^0.25.1`** (right-handed Flutter GPU / Impeller) and **`vrlizate_scene`** (`PbrTextureLibrary`, `VrPbrDefinitions`, `LatheGeometry`, `VrSculptedGeometry`, `VrSky`, `VrLook`).
 * Designed for **60–120 Hz mobile VR** (zero per-frame heap allocations in `VrMotionController`, distance-based animation throttling, and GPU prop pooling).
 * Compatible with `.vrlz`, `.vrlw`, **LinYuvo KS31-04** Dual-IMU experiences, and standalone Flutter VR apps.
 

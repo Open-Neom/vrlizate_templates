@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (flutter_scene 0.25.1) - 2026-12-22
+
+* Upgraded to `flutter_scene ^0.25.1` (right-handed coordinates).
+* Wired `@RecordUse()`-compatible `VrPbrDefinitions` (`clearcoat`, `sheen`, `transmission`, etc.) across `VrMaterialKit` presets.
+* Hid `flutter_scene`'s `LatheGeometry` in `VrNatureKit` and `VrShapeTemplates` to preserve `vrlizate_scene`'s procedural `LatheGeometry` API.
+
 ## 1.0.0
 
 * Initial official release of `vrlizate_templates` (VRlizate SDK Module #27).
