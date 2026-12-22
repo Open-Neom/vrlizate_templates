@@ -71,13 +71,24 @@ abstract final class VrMaterialKit {
     double alpha = 1.0,
     bool useVertexColors = false,
   }) {
-    final mat = PhysicallyBasedMaterial()
+    final hasClearcoat = clearcoat > 0.0;
+    final hasSheen = sheen != null;
+    final definition = switch ((hasClearcoat, hasSheen)) {
+      (true, true) => VrPbrDefinitions.clearcoatSheen,
+      (true, false) => VrPbrDefinitions.clearcoat,
+      (false, true) => VrPbrDefinitions.sheen,
+      (false, false) => VrPbrDefinitions.standard,
+    };
+    final mat = PhysicallyBasedMaterial(definition: definition)
       ..baseColorFactor = _color4(color, alpha: alpha)
       ..roughnessFactor = roughness
       ..metallicFactor = metallic
-      ..clearcoat = clearcoat
-      ..clearcoatRoughness = clearcoatRoughness
       ..vertexColorWeight = useVertexColors ? 1.0 : 0.0;
+    if (hasClearcoat) {
+      mat
+        ..clearcoat = clearcoat
+        ..clearcoatRoughness = clearcoatRoughness;
+    }
     if (alpha < 0.999) {
       mat.alphaMode = AlphaMode.blend;
     }
@@ -107,14 +118,24 @@ abstract final class VrMaterialKit {
     Color? emissive,
     double emissiveStrength = 1.0,
   }) {
-    final clone = PhysicallyBasedMaterial()
+    final clone = PhysicallyBasedMaterial(definition: source.definition)
       ..baseColorFactor = _color4(tint, alpha: source.baseColorFactor.a)
       ..roughnessFactor = roughness ?? source.roughnessFactor
       ..metallicFactor = metallic ?? source.metallicFactor
-      ..clearcoat = source.clearcoat
-      ..clearcoatRoughness = source.clearcoatRoughness
       ..vertexColorWeight = source.vertexColorWeight
       ..alphaMode = source.alphaMode;
+    if (source.clearcoat > 0) {
+      clone
+        ..clearcoat = source.clearcoat
+        ..clearcoatRoughness = source.clearcoatRoughness;
+    }
+    if (source.sheenColor.x != 0 ||
+        source.sheenColor.y != 0 ||
+        source.sheenColor.z != 0) {
+      clone
+        ..sheenColor = source.sheenColor.clone()
+        ..sheenRoughness = source.sheenRoughness;
+    }
     if (emissive != null) {
       clone.emissiveFactor = vm.Vector4(
         emissive.r * emissiveStrength,

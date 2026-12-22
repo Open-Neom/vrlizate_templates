@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/painting.dart' show Color;
-import 'package:flutter_scene/scene.dart';
+import 'package:flutter_scene/scene.dart' hide LatheGeometry;
 import 'package:vector_math/vector_math.dart' as vm;
 import 'package:vrlizate_scene/vrlizate_scene.dart';
 
